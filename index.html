@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Etiqueta viewport para el diseño adaptable (Unidad 3) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System · Mesa de Ayuda — UTM</title>
+
+  <!-- Tipografía base del sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos del UI Kit -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="site-header">
+    <div class="container">
+      <span class="eyebrow">Sistema de Gestión de Incidentes</span>
+      <h1>Design System · Mesa de Ayuda</h1>
+      <p>Librería de componentes UI reutilizables construida con CSS3 puro.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===================== 1. PALETA DE COLORES ===================== -->
+    <section class="section">
+      <h2 class="section__title">1. Paleta corporativa</h2>
+      <p class="section__desc">
+        Colores definidos como variables CSS en <code>:root</code> y extraídos del
+        escudo de la Universidad Técnica de Manabí. Toda la línea gráfica del sistema
+        se deriva de estos valores.
+      </p>
+
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch__color" style="background:var(--color-primary)"></div>
+          <div class="swatch__label"><strong>Primario</strong><span>#139849</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:var(--color-secondary)"></div>
+          <div class="swatch__label"><strong>Secundario</strong><span>#F9D23D</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:var(--color-success)"></div>
+          <div class="swatch__label"><strong>Éxito</strong><span>#2E9E4F</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:var(--color-warning)"></div>
+          <div class="swatch__label"><strong>Advertencia</strong><span>#E58E34</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background:var(--color-error)"></div>
+          <div class="swatch__label"><strong>Error</strong><span>#D12C26</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. BOTONES ===================== -->
+    <section class="section">
+      <h2 class="section__title">2. Botones</h2>
+      <p class="section__desc">
+        Botón primario, secundario y de peligro. Todos comparten la clase base
+        <code>.btn</code> y reaccionan a los estados <code>:hover</code> y
+        <code>:focus</code> (pruébalos con el mouse o con la tecla Tab).
+      </p>
+
+      <div class="showcase showcase--stack">
+        <button class="btn btn--primary">Crear ticket</button>
+        <button class="btn btn--secondary">Guardar borrador</button>
+        <button class="btn btn--danger">Eliminar</button>
+        <button class="btn btn--outline">Cancelar</button>
+        <button class="btn btn--primary" disabled>Deshabilitado</button>
+      </div>
+    </section>
+
+    <!-- ===================== 3. FORMULARIOS ===================== -->
+    <section class="section">
+      <h2 class="section__title">3. Campos de formulario</h2>
+      <p class="section__desc">
+        Campos de texto y listas desplegables con borde, relleno adecuado y
+        sombreado al enfocar (<code>:focus</code>). Comparten la clase común
+        <code>.form-control</code>.
+      </p>
+
+      <div class="form-group">
+        <label class="form-label" for="asunto">Asunto del incidente</label>
+        <input class="form-control" type="text" id="asunto"
+               placeholder="Ej. No puedo iniciar sesión en la plataforma">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="categoria">Categoría</label>
+        <select class="form-control" id="categoria">
+          <option>Hardware</option>
+          <option>Software</option>
+          <option>Redes</option>
+          <option>Acceso y cuentas</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="correo">Correo de contacto</label>
+        <input class="form-control is-invalid" type="email" id="correo"
+               placeholder="usuario@utm.edu.ec">
+        <span class="form-hint">Ingresa un correo institucional válido.</span>
+      </div>
+    </section>
+
+    <!-- ===================== 4. TARJETAS (TICKETS) ===================== -->
+    <section class="section">
+      <h2 class="section__title">4. Tarjetas de ticket</h2>
+      <p class="section__desc">
+        Contenedor con sombra (<code>box-shadow</code>) y bordes redondeados que
+        muestra la información de un ticket. Incluye encabezado, cuerpo y pie de acciones.
+      </p>
+
+      <div class="showcase">
+
+        <!-- Ticket 1 -->
+        <article class="card">
+          <div class="card__header">
+            <span class="card__id">#TK-1042</span>
+            <span class="badge badge--alta">Alta</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Servidor de correo caído</h3>
+            <p class="card__text">Los usuarios no pueden enviar ni recibir correos desde las 09:15.</p>
+            <p class="card__meta">Asignado a: Soporte N2 · Hace 20 min</p>
+          </div>
+          <div class="card__footer">
+            <button class="btn btn--primary">Atender</button>
+            <button class="btn btn--outline">Ver</button>
+          </div>
+        </article>
+
+        <!-- Ticket 2 -->
+        <article class="card">
+          <div class="card__header">
+            <span class="card__id">#TK-1043</span>
+            <span class="badge badge--media">Media</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Impresora del laboratorio sin tinta</h3>
+            <p class="card__text">Solicitan reposición de tóner para la impresora del Lab. 2.</p>
+            <p class="card__meta">Asignado a: Soporte N1 · Hace 2 h</p>
+          </div>
+          <div class="card__footer">
+            <button class="btn btn--primary">Atender</button>
+            <button class="btn btn--outline">Ver</button>
+          </div>
+        </article>
+
+        <!-- Ticket 3 -->
+        <article class="card">
+          <div class="card__header">
+            <span class="card__id">#TK-1044</span>
+            <span class="badge badge--baja">Baja</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Solicitud de nuevo mouse</h3>
+            <p class="card__text">El usuario reporta desgaste en el clic izquierdo del ratón.</p>
+            <p class="card__meta">Asignado a: Inventario · Ayer</p>
+          </div>
+          <div class="card__footer">
+            <button class="btn btn--primary">Atender</button>
+            <button class="btn btn--outline">Ver</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== 5. ALERTAS Y BADGES ===================== -->
+    <section class="section">
+      <h2 class="section__title">5. Alertas y etiquetas de prioridad</h2>
+      <p class="section__desc">
+        Etiquetas (<code>.badge</code>) para la prioridad del ticket y mensajes de
+        estado (<code>.alert</code>) que reutilizan los colores semánticos del sistema.
+      </p>
+
+      <div class="showcase showcase--stack" style="margin-bottom: 2rem;">
+        <span class="badge badge--alta">Alta</span>
+        <span class="badge badge--media">Media</span>
+        <span class="badge badge--baja">Baja</span>
+      </div>
+
+      <div class="alert alert--success">El ticket #TK-1044 fue resuelto correctamente.</div>
+      <div class="alert alert--warning">Este ticket lleva 48 h sin actualización.</div>
+      <div class="alert alert--error">No se pudo guardar el ticket. Revisa los campos marcados.</div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      Design System — Mesa de Ayuda · Actividad #5 · Unidad 3 · Desarrollo de Sistemas Informáticos<br>
+      Universidad Técnica de Manabí — Período Abril/Agosto 2026
+    </div>
+  </footer>
+
+</body>
+</html>
